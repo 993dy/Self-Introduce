@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>錢冠宇｜全端工程師</title>
+  <meta name="description" content="錢冠宇，新北市的全端工程師。專精 C#、ASP.NET / ASP.NET Core、SQL Server 與 IIS 網站架設。">
+  <meta property="og:title" content="錢冠宇｜全端工程師">
+  <meta property="og:description" content="C# / ASP.NET Core 全端開發・系統分析與設計・IIS 網站架設">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/avatar.jpg">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <!-- 分頁按鈕與左右箭頭 -->
+    <div class="slider-bar">
+      <button class="arrow" type="button" data-dir="-1" aria-label="上一頁">‹</button>
+      <div class="tabs" role="tablist">
+        <button class="tab" type="button" role="tab" aria-controls="about" aria-selected="true">關於我</button>
+        <button class="tab" type="button" role="tab" aria-controls="experience" aria-selected="false">工作經歷</button>
+        <button class="tab" type="button" role="tab" aria-controls="skills" aria-selected="false">技能</button>
+      </div>
+      <button class="arrow" type="button" data-dir="1" aria-label="下一頁">›</button>
+    </div>
+
+    <!-- ===== 滑動區：關於我（含學歷） / 工作經歷 / 技能 ===== -->
+    <div class="slider">
+        <!-- ----- Hero（關於我） ----- -->
+        <section class="slide" id="about" role="tabpanel">
+          <div class="hero-inner">
+            <div class="avatar">
+              <img src="assets/avatar.jpg" alt="錢冠宇的大頭照" width="160" height="160">
+            </div>
+            <div>
+              <p class="eyebrow">Full-Stack .NET Developer</p>
+              <h1>錢冠宇</h1>
+              <p class="lead">全端工程師，專精 ASP.NET / ASP.NET Core。從需求訪談、系統分析、系統設計，到環境部署都能一手包辦。</p>
+              <ul class="meta">
+                <li>📍 新北市, 台灣</li>
+                <li>💼 裕倫科技 ・ 程式設計師</li>
+                <li>⏱ 3 年相關經驗</li>
+              </ul>
+              <div class="actions">
+                <a class="btn" href="mailto:yoyono09@gmail.com">Email</a>
+                <a class="btn primary" href="https://www.cake.me/me/yoyono09" target="_blank" rel="noopener">在 Cake 上聯絡我</a>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="sr-only">關於我</h2>
+          <ul class="stats">
+            <li><strong>50%+</strong><span>主動發現並處理公司核心產品的 BUG 比例</span></li>
+            <li><strong>14 項</strong><span>參與或負責的台北富邦銀行專案</span></li>
+            <li><strong>負責人</strong><span>擔任多項專案或公司產品負責人</span></li>
+          </ul>
+
+          <!-- 學歷 -->
+          <h3 class="sub-title">學歷</h3>
+          <ul class="edu">
+            <li>
+              <span class="date">2017 — 2022</span>
+              <strong>國立勤益科技大學</strong>
+              <span class="place">企業管理系 ・ 學士</span>
+            </li>
+            <li>
+              <span class="date">2013 — 2017</span>
+              <strong>台北市立士林高級商業職業學校</strong>
+              <span class="place">企業管理系 ・ 高中文憑</span>
+              <p class="note">社團活動：<a class="link" href="https://www.facebook.com/ssyb33rd/" target="_blank" rel="noopener">演戲演講辯論社</a></p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ----- 工作經歷 ----- -->
+        <div class="slide" id="experience" role="tabpanel">
+        <h2 class="sr-only">工作經歷</h2>
+        <ol class="timeline">
+          <li>
+            <span class="date">2023 / 11 — 現在</span>
+            <h3>程式設計師 ・ 裕倫科技股份有限公司</h3>
+            <p class="place">全職 ・ 新北市三重區</p>
+
+            <h4 class="group-title">參與或負責的專案</h4>
+            <div class="cards">
+              <article class="card featured">
+                <p class="card-tag">裕倫科技 ・ 公司產品</p>
+                <h3>公司產品重構負責人</h3>
+                <ul class="card-list">
+                  <li>負責將公司網站架構由 ASP.NET 升級至 ASP.NET Core。</li>
+                  <li>獨立完成 .NET 10 版本的公司元件，並提供元件使用手冊方便同仁使用。</li>
+                  <li>主動發現並處理公司核心產品 50% 以上的 BUG，同時向主管回報並提供解決方案。</li>
+                </ul>
+              </article>
+              <article class="card featured">
+                <p class="card-tag">台北富邦銀行 ・ 獲獎系統</p>
+                <h3>氣候風險管理系統</h3>
+                <p>參與主要功能頁面的前端設計及後端偵錯，成品使客戶榮獲獎項。</p>
+                <a href="https://money.udn.com/money/story/6722/8772773" class="link" target="_blank" rel="noopener">相關報導（經濟日報）→</a>
+              </article>
+              <article class="card">
+                <p class="card-tag">台北富邦銀行</p>
+                <h3>金融資訊調閱電子化平台</h3>
+                <p>建置請求接收平台，供法務部及警政署向富邦銀行發送調閱請求，並以 DMZ 保護富邦銀行的內部網路。</p>
+              </article>
+              <article class="card">
+                <p class="card-tag">台北富邦銀行</p>
+                <h3>企業信託平台</h3>
+                <p>專案期間主要負責建置請求接收平台、新增登入控管機制，以及新增前端加密 / 後端解密機制。</p>
+              </article>
+            </div>
+
+            <button class="more-btn" type="button" data-open="more-projects">更多專案</button>
+
+            <!-- 更多專案：子視窗。要新增專案，複製一個 <li> 即可 -->
+            <dialog class="modal" id="more-projects" aria-labelledby="more-projects-title">
+              <div class="modal-head">
+                <h2 id="more-projects-title">更多專案</h2>
+                <button class="modal-close" type="button" aria-label="關閉">✕</button>
+              </div>
+              <ul class="more-list">
+                <li><h3>存同核銷系統 <span>台北富邦銀行</span></h3></li>
+                <li><h3>ISE 系統 <span>駿永科技公司</span></h3></li>
+                <li><h3>銷管系統需求 <span>台北富邦銀行</span></h3></li>
+                <li><h3>聯貸管理銀行作業系統 <span>台北富邦銀行</span></h3></li>
+                <li><h3>會計師函證系統 <span>台北富邦銀行</span></h3></li>
+                <li><h3>歷史資料平台 <span>台北富邦銀行</span></h3></li>
+                <li><h3>新客服系統 <span>臺北自來水事業處</span></h3></li>
+                <li><h3>氣候風險管理 <span>台北富邦銀行</span></h3></li>
+                <li><h3>應用訊息平台 <span>台北富邦銀行</span></h3></li>
+                <li><h3>金融資料調閱系統 <span>台北富邦銀行</span></h3></li>
+                <li><h3>企業信託服務平台 <span>台北富邦銀行</span></h3></li>
+                <li><h3>能源管理平台 <span>西門子能源公司</span></h3></li>
+                <li><h3>電文歷史查詢平台 <span>台北富邦銀行</span></h3></li>
+                <li><h3>海外待補翻新專案 <span>台北富邦銀行</span></h3></li>
+              </ul>
+            </dialog>
+          </li>
+        </ol>
+        </div>
+
+        <!-- ----- 技能 ----- -->
+        <div class="slide" id="skills" role="tabpanel">
+        <h2 class="sr-only">技能</h2>
+        <div class="skill-groups">
+          <div>
+            <h3>後端與語言</h3>
+            <ul class="tags">
+              <li>C#</li><li>ASP.NET</li><li>ASP.NET Core</li><li>Java</li><li>Python</li>
+            </ul>
+          </div>
+          <div>
+            <h3>前端</h3>
+            <ul class="tags">
+              <li>JavaScript</li><li>jQuery</li><li>CSS</li><li>Bootstrap</li><li>XML</li>
+            </ul>
+          </div>
+          <div>
+            <h3>資料庫</h3>
+            <ul class="tags">
+              <li>SQL Server</li><li>Oracle</li><li>PostgreSQL</li>
+            </ul>
+          </div>
+          <div>
+            <h3>伺服器與系統</h3>
+            <ul class="tags">
+              <li>IIS</li><li>Tomcat</li><li>OpenJDK</li><li>Windows</li><li>Linux</li>
+            </ul>
+          </div>
+          <div>
+            <h3>開發工具</h3>
+            <ul class="tags">
+              <li>Visual Studio</li><li>VS Code</li><li>Eclipse</li><li>TortoiseSVN</li>
+            </ul>
+          </div>
+          <div>
+            <h3>其他</h3>
+            <ul class="tags">
+              <li>Microsoft Office</li><li>DaVinci Resolve</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-title">語言能力</h3>
+        <ul class="langs">
+          <li><strong>中文</strong><span>母語</span></li>
+          <li><strong>English</strong><span>中階</span></li>
+        </ul>
+        </div>
+    </div><!-- /.slider -->
+
+    <footer class="footer">© <span id="year"></span> 錢冠宇</footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 子視窗（更多專案）：淡入開啟、淡出關閉，清單逐筆浮現
+    document.querySelectorAll('[data-open]').forEach(btn => {
+      const modal = document.getElementById(btn.dataset.open);
+      btn.addEventListener('click', () => modal.showModal());
+      // 給每筆專案一個序號，CSS 用它錯開浮現的時間
+      modal.querySelectorAll('.more-list li').forEach((li, i) => li.style.setProperty('--i', i));
+
+      function close() {
+        if (!modal.open || modal.classList.contains('closing')) return;
+        modal.classList.add('closing');
+        modal.addEventListener('animationend', function done(e) {
+          if (e.target !== modal) return;   // 忽略清單項目自己的動畫
+          modal.removeEventListener('animationend', done);
+          modal.classList.remove('closing');
+          modal.close();
+        });
+      }
+
+      modal.querySelector('.modal-close').addEventListener('click', close);
+      // 點視窗外的暗色背景也能關閉
+      modal.addEventListener('click', e => { if (e.target === modal) close(); });
+      // 按 Esc 時也走淡出動畫
+      modal.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    });
+
+    // 關於我 / 工作經歷 / 技能 滑動切換
+    (function () {
+      const slider = document.querySelector('.slider');
+      const slides = Array.from(slider.children);
+      const tabs = Array.from(document.querySelectorAll('.tab'));
+      const arrows = document.querySelectorAll('.arrow');
+      let current = 0;
+
+      // 電腦版：整頁固定一個畫面高，由 CSS 處理。
+      // 手機版：頁面可上下捲動，滑動區高度跟著目前這一頁。
+      const mobile = window.matchMedia('(max-width: 720px)');
+      function fitHeight() {
+        slider.style.height = mobile.matches ? slides[current].offsetHeight + 'px' : '';
+      }
+      mobile.addEventListener('change', fitHeight);
+
+      function setActive(i) {
+        current = i;
+        tabs.forEach((t, n) => t.setAttribute('aria-selected', n === i));
+        arrows[0].disabled = i === 0;
+        arrows[1].disabled = i === slides.length - 1;
+        fitHeight();
+      }
+
+      function go(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        slider.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
+        setActive(i);
+      }
+
+      tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+      arrows.forEach(a => a.addEventListener('click', () => go(current + Number(a.dataset.dir))));
+
+      // 手機滑動或觸控板橫向捲動時，同步分頁狀態
+      let timer;
+      slider.addEventListener('scroll', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const i = Math.round(slider.scrollLeft / slider.clientWidth);
+          if (i !== current) setActive(i);
+        }, 80);
+      });
+
+      // 鍵盤左右鍵切換
+      document.querySelector('.tabs').addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          go(current + (e.key === 'ArrowRight' ? 1 : -1));
+          tabs[current].focus();
+        }
+      });
+
+      // 內容高度改變（例如展開「更多專案」、視窗縮放）時重新調整
+      const ro = new ResizeObserver(fitHeight);
+      slides.forEach(s => ro.observe(s));
+      window.addEventListener('resize', () => {
+        slider.scrollTo({ left: slides[current].offsetLeft });
+      });
+
+      setActive(0);
+    })();
+  </script>
+</body>
+</html>
