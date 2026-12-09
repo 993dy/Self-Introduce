@@ -17,7 +17,7 @@
 </head>
 <body>
   <main class="page">
-    <!-- 分頁按鈕與左右箭頭 -->
+    <!-- 滑動區：關於我（含學歷） / 工作經歷 / 技能 -->
     <div class="slider-bar">
       <button class="arrow" type="button" data-dir="-1" aria-label="上一頁">‹</button>
       <div class="tabs" role="tablist">
@@ -28,9 +28,8 @@
       <button class="arrow" type="button" data-dir="1" aria-label="下一頁">›</button>
     </div>
 
-    <!-- ===== 滑動區：關於我（含學歷） / 工作經歷 / 技能 ===== -->
     <div class="slider">
-        <!-- ----- Hero（關於我） ----- -->
+        <!-- 區塊：About（關於我） -->
         <section class="slide" id="about" role="tabpanel">
           <div class="hero-inner">
             <div class="avatar">
@@ -76,7 +75,7 @@
           </ul>
         </section>
 
-        <!-- ----- 工作經歷 ----- -->
+        <!-- 區塊：Experience（工作經歷） -->
         <div class="slide" id="experience" role="tabpanel">
         <h2 class="sr-only">工作經歷</h2>
         <ol class="timeline">
@@ -104,19 +103,19 @@
               </article>
               <article class="card">
                 <p class="card-tag">台北富邦銀行</p>
-                <h3>金融資料調閱系統</h3>
+                <h3>金融資料調閱系統負責人</h3>
                 <p>建置請求接收平台，供法務部及警政署向富邦銀行發送調閱請求，並以 DMZ 保護富邦銀行的內部網路。</p>
               </article>
               <article class="card">
                 <p class="card-tag">台北富邦銀行</p>
-                <h3>企業信託平台</h3>
-                <p>專案期間主要負責建置請求接收平台，並新增登入控管與前端加密 / 後端解密機制。</p>
+                <h3>電文歷史查詢平台負責人</h3>
+                <p>為資訊人員提供電文PDF紀錄匯入管道，匯入後將解析並存入資料庫，以利於使用者查閱。</p>
               </article>
             </div>
 
             <button class="more-btn" type="button" data-open="more-projects">更多專案</button>
 
-            <!-- 更多專案：子視窗。要新增專案，複製一個 <li> 即可 -->
+            <!-- 子視窗：更多專案 -->
             <dialog class="modal" id="more-projects" aria-labelledby="more-projects-title">
               <div class="modal-head">
                 <h2 id="more-projects-title">更多專案</h2>
@@ -143,7 +142,7 @@
         </ol>
         </div>
 
-        <!-- ----- 技能 ----- -->
+        <!-- 區塊：Skills（技能） -->
         <div class="slide" id="skills" role="tabpanel">
         <h2 class="sr-only">技能</h2>
         <div class="skill-groups">
@@ -191,32 +190,37 @@
           <li><strong>英文</strong><span>中階</span></li>
         </ul>
         </div>
-    </div><!-- /.slider -->
+    </div>
 
     <footer class="footer">© <span id="year"></span> 錢冠宇</footer>
   </main>
 
   <script>
+    // 設定 Copyright 年份
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // 子視窗（更多專案）：淡入開啟、淡出關閉，清單逐筆浮現
+    // 設定子視窗按鈕
     document.querySelectorAll('[data-open]').forEach(btn => {
+      // 將按鈕與彈出視窗事件綁定
       const modal = document.getElementById(btn.dataset.open);
       btn.addEventListener('click', () => modal.showModal());
-      // 給每筆專案一個序號，CSS 用它錯開浮現的時間
+      
+      // 給每筆資料一個序號，CSS 用它錯開浮現的時間
       modal.querySelectorAll('.more-list li').forEach((li, i) => li.style.setProperty('--i', i));
 
+      // 關閉視窗事件宣告
       function close() {
         if (!modal.open || modal.classList.contains('closing')) return;
         modal.classList.add('closing');
         modal.addEventListener('animationend', function done(e) {
-          if (e.target !== modal) return;   // 忽略清單項目自己的動畫
+          if (e.target !== modal) return; // 忽略清單項目自己的動畫
           modal.removeEventListener('animationend', done);
           modal.classList.remove('closing');
           modal.close();
         });
       }
 
+      // 點擊關閉按鈕後將會關閉
       modal.querySelector('.modal-close').addEventListener('click', close);
       // 點視窗外的暗色背景也能關閉
       modal.addEventListener('click', e => { if (e.target === modal) close(); });
@@ -224,8 +228,9 @@
       modal.addEventListener('cancel', e => { e.preventDefault(); close(); });
     });
 
-    // 關於我 / 工作經歷 / 技能 滑動切換
+    // 滑動區設定
     (function () {
+      // 初始化
       const slider = document.querySelector('.slider');
       const slides = Array.from(slider.children);
       const tabs = Array.from(document.querySelectorAll('.tab'));
@@ -238,22 +243,28 @@
       function fitHeight() {
         slider.style.height = mobile.matches ? slides[current].offsetHeight + 'px' : '';
       }
-      mobile.addEventListener('change', fitHeight);
+      mobile.addEventListener('change', fitHeight); // 視窗大小變化時將重新自適應
 
+      // 設定當前所在分頁
       function setActive(i) {
         current = i;
         tabs.forEach((t, n) => t.setAttribute('aria-selected', n === i));
+
+        // 當前為第一頁時，上一頁按鈕將失效；當前為最後一頁時，下一頁按鈕將失效。
         arrows[0].disabled = i === 0;
         arrows[1].disabled = i === slides.length - 1;
+
         fitHeight();
       }
 
+      // 前往指定分頁
       function go(i) {
         i = Math.max(0, Math.min(slides.length - 1, i));
         slider.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
         setActive(i);
       }
 
+      // 設定滑動區按鈕事件
       tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
       arrows.forEach(a => a.addEventListener('click', () => go(current + Number(a.dataset.dir))));
 
